@@ -35,6 +35,12 @@ if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue)) {
     exit 127
 }
 
+# Report and exit if no build type has been selected
+if (!$INCLUDE_DEBUG && !$INCLUDE_RELEASE) {
+    Write-Host "No build type(s) were selected"
+    exit 2
+}
+
 # Set the current directory as a variable
 $BUILD_FOLDER = $PSScriptRoot
 
